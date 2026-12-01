@@ -1,0 +1,27 @@
+@baseUrl = http://localhost:5208
+@documentId = REPLACE_WITH_DOCUMENT_ID
+
+### List all documents
+GET {{baseUrl}}/api/documents
+Accept: application/json
+
+### Get document metadata
+GET {{baseUrl}}/api/documents/{{documentId}}
+Accept: application/json
+
+### Download document
+GET {{baseUrl}}/api/documents/{{documentId}}/download
+
+### Upload a text document
+POST {{baseUrl}}/api/documents
+Content-Type: multipart/form-data; boundary=DocumentBoundary
+
+--DocumentBoundary
+Content-Disposition: form-data; name="File"; filename="sample.txt"
+Content-Type: text/plain
+
+Sample document content for testing.
+--DocumentBoundary--
+
+### Delete a document
+DELETE {{baseUrl}}/api/documents/{{documentId}}
